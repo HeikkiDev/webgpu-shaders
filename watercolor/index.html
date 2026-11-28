@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebGPU Watercolor</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        body { background: #efe6d2; font-family: system-ui, sans-serif; }
+        .hud {
+            position: fixed;
+            left: 16px;
+            bottom: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            align-items: center;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(255, 250, 240, 0.8);
+            color: #4a3f35;
+            font-size: 13px;
+        }
+        .hud label { display: flex; gap: 6px; align-items: center; }
+        canvas { touch-action: none; cursor: grab; }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+    <div class="hud">
+        <span id="info">Cargando…</span>
+        <label>Tamaño <input id="size" type="range" min="0.4" max="2" step="0.05" value="1"></label>
+    </div>
+    <script type="module" src="main.js"></script>
+</body>
+</html>

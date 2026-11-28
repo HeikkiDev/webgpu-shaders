@@ -43,6 +43,35 @@ the canvas `resolution` and elapsed `time`, updated every frame.
 * ✅ Animated directional light
 * ✅ Basic lighting using the dot product
 
+## Watercolor demo (`watercolor/`)
+
+[🎨 **Live Demo**](https://heikkidev.github.io/webgpu-shaders/watercolor/)
+
+A painterly renderer where **vertices, not triangles, are drawn**: every vertex
+becomes one camera-facing brush stroke (an instanced quad textured from a
+procedural brush atlas). Strokes are sorted far → near on the CPU each frame
+(16-bit counting sort), so nearer strokes paint over farther ones.
+
+Triangles are never shown. They are only rendered into two depth buffers:
+
+* from the camera → a vertex hidden behind a triangle drops its stroke (occlusion)
+* from the light → a shadow map; a shadowed vertex paints its whole stroke in a
+  cooler colour (lighting is per vertex, like a "pseudo-pixel")
+
+Stroke size follows perspective (with a little extra shrink in the distance),
+rotation follows the screen-space normal so strokes wrap around shapes, and the
+fragment shader darkens the stroke rim and adds paper grain.
+
+The world is a small planet: a displaced icosphere coloured by height (sea,
+sand, grass, rock, snow), with a sun orbiting it for a day/night cycle.
+
+| File                     | Role                                                       |
+| ------------------------ | ---------------------------------------------------------- |
+| `watercolor/main.js`     | Passes, far→near sort, orbit camera                        |
+| `watercolor/shaders.js`  | Depth pass, paper background, stroke vertex/fragment       |
+| `watercolor/geometry.js` | Terrain planet, trees/objects placed on its surface        |
+| `watercolor/brush.js`    | Procedural brush-stroke atlas with mipmaps                 |
+
 ## What's next
 
 * 🖱️ **Mouse interaction** — pass mouse position from JavaScript to the shader
