@@ -1,6 +1,8 @@
 # WebGPU Shaders
 
-[🚀 **Live Demo**](https://heikkidev.github.io/webgpu-shaders/)
+[🚀 **Live Demo — Sphere**](https://heikkidev.github.io/webgpu-shaders/)
+
+[🎨 **Live Demo — Watercolor planet**](https://heikkidev.github.io/webgpu-shaders/watercolor/)
 
 A learning project for exploring WebGPU and WGSL from scratch. It has two demos:
 
